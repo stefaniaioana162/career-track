@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}CareerTrack | Application details{% endblock %}
+
+{% block content %}
+<section class="details-layout">
+    <article class="details-card">
+        <div class="details-header">
+            <div>
+                <p class="eyebrow">{{ application.company }}</p>
+                <h1>{{ application.job_title }}</h1>
+            </div>
+
+            <span class="status-badge status-{{ application.status|lower|replace(' ', '-') }}">
+                {{ application.status }}
+            </span>
+        </div>
+
+        <div class="details-grid">
+            <div>
+                <span>Location</span>
+                <strong>{{ application.location or "No location added" }}</strong>
+            </div>
+            <div>
+                <span>Work type</span>
+                <strong>{{ application.work_type }}</strong>
+            </div>
+            <div>
+                <span>Platform</span>
+                <strong>{{ application.platform }}</strong>
+            </div>
+            <div>
+                <span>Application date</span>
+                <strong>{{ application.application_date }}</strong>
+            </div>
+        </div>
+
+        {% if application.job_link %}
+            <div class="link-box">
+                <span>Job link</span>
+                <a href="{{ application.job_link }}" target="_blank" rel="noopener noreferrer">
+                    Open job posting
+                </a>
+            </div>
+        {% endif %}
+
+        <div class="notes-box">
+            <h2>Notes</h2>
+            <p>{{ application.notes or "No notes added yet." }}</p>
+        </div>
+
+        <div class="details-actions">
+            <a href="{{ url_for('index') }}" class="ghost-button">Back</a>
+            <a href="{{ url_for('edit_application', application_id=application.id) }}" class="secondary-button">Edit</a>
+
+            <form method="POST" action="{{ url_for('delete_application', application_id=application.id) }}" onsubmit="return confirm('Delete this application?');">
+                <button type="submit" class="danger-button">Delete</button>
+            </form>
+        </div>
+    </article>
+</section>
+{% endblock %}

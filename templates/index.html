@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}CareerTrack | Dashboard{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div>
+        <p class="eyebrow">Job search organizer</p>
+        <h1>Track your job applications in one place.</h1>
+        <p class="hero-text">
+            Keep a simple record of companies, roles, application dates, statuses and notes.
+        </p>
+    </div>
+
+    <a href="{{ url_for('add_application') }}" class="primary-button">+ Add application</a>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <span>Total</span>
+        <strong>{{ stats.total }}</strong>
+    </article>
+    <article class="stat-card">
+        <span>Interviews</span>
+        <strong>{{ stats.interviews }}</strong>
+    </article>
+    <article class="stat-card">
+        <span>Offers</span>
+        <strong>{{ stats.offers }}</strong>
+    </article>
+    <article class="stat-card">
+        <span>Rejected</span>
+        <strong>{{ stats.rejected }}</strong>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-header">
+        <div>
+            <h2>Applications</h2>
+            <p>Search and filter your current job applications.</p>
+        </div>
+    </div>
+
+    <form method="GET" action="{{ url_for('index') }}" class="filters-form">
+        <input
+            type="text"
+            name="search"
+            value="{{ search }}"
+            placeholder="Search by company, job title or location"
+        >
+
+        <select name="status">
+            <option value="">All statuses</option>
+            {% for status in statuses %}
+                <option value="{{ status }}" {% if status_filter == status %}selected{% endif %}>
+                    {{ status }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="secondary-button">Filter</button>
+        <a href="{{ url_for('index') }}" class="ghost-button">Reset</a>
+    </form>
+
+    {% if applications %}
+        <div class="application-list">
+            {% for application in applications %}
+                <article class="application-card">
+                    <div class="application-main">
+                        <div>
+                            <h3>{{ application.job_title }}</h3>
+                            <p>{{ application.company }}</p>
+                        </div>
+
+                        <span class="status-badge status-{{ application.status|lower|replace(' ', '-') }}">
+                            {{ application.status }}
+                        </span>
+                    </div>
+
+                    <div class="application-meta">
+                        <span>{{ application.location or "No location" }}</span>
+                        <span>{{ application.work_type }}</span>
+                        <span>{{ application.platform }}</span>
+                        <span>{{ application.application_date }}</span>
+                    </div>
+
+                    {% if application.notes %}
+                        <p class="application-notes">{{ application.notes[:140] }}{% if application.notes|length > 140 %}...{% endif %}</p>
+                    {% endif %}
+
+                    <div class="card-actions">
+                        <a href="{{ url_for('application_details', application_id=application.id) }}" class="small-button">View</a>
+                        <a href="{{ url_for('edit_application', application_id=application.id) }}" class="small-button muted">Edit</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No applications yet</h3>
+            <p>Add your first job application and start tracking your progress.</p>
+            <a href="{{ url_for('add_application') }}" class="primary-button">Add first application</a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

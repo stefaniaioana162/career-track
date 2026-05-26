@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}CareerTrack | Add application{% endblock %}
+
+{% block content %}
+<section class="form-page">
+    <div class="form-card">
+        <div class="form-header">
+            <p class="eyebrow">New record</p>
+            <h1>Add job application</h1>
+            <p>Save the most important details about a role you applied to or want to follow.</p>
+        </div>
+
+        <form method="POST" class="application-form">
+            {% set application = none %}
+<div class="form-grid">
+    <label>
+        Company
+        <input type="text" name="company" value="{{ application.company if application else '' }}" required>
+    </label>
+
+    <label>
+        Job title
+        <input type="text" name="job_title" value="{{ application.job_title if application else '' }}" required>
+    </label>
+
+    <label>
+        Location
+        <input type="text" name="location" value="{{ application.location if application else '' }}" placeholder="City, country or remote">
+    </label>
+
+    <label>
+        Work type
+        <select name="work_type" required>
+            {% for work_type in work_types %}
+                <option value="{{ work_type }}" {% if application and application.work_type == work_type %}selected{% endif %}>
+                    {{ work_type }}
+                </option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>
+        Platform
+        <select name="platform" required>
+            {% for platform in platforms %}
+                <option value="{{ platform }}" {% if application and application.platform == platform %}selected{% endif %}>
+                    {{ platform }}
+                </option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>
+        Application date
+        <input type="date" name="application_date" value="{{ application.application_date if application else '' }}" required>
+    </label>
+
+    <label>
+        Status
+        <select name="status" required>
+            {% for status in statuses %}
+                <option value="{{ status }}" {% if application and application.status == status %}selected{% endif %}>
+                    {{ status }}
+                </option>
+            {% endfor %}
+        </select>
+    </label>
+
+    <label>
+        Job link
+        <input type="url" name="job_link" value="{{ application.job_link if application else '' }}" placeholder="https://...">
+    </label>
+</div>
+
+<label class="full-width-label">
+    Notes
+    <textarea name="notes" rows="6" placeholder="Add interview details, salary info, recruiter name or reminders...">{{ application.notes if application else '' }}</textarea>
+</label>
+
+            <div class="form-actions">
+                <a href="{{ url_for('index') }}" class="ghost-button">Cancel</a>
+                <button type="submit" class="primary-button">Save application</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}
